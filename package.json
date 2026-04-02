@@ -1,0 +1,30 @@
+{
+  "name": "sns_limit_chrome",
+  "version": "1.0.0",
+  "description": "(主にSNSに)アクセスできる時間の制限を設定し、それを超えるとアクセスできなくなるchrome拡張機能",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack --config webpack.config.js",
+    "watch": "webpack --watch --config webpack.config.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marble2799/SNS_limit_chrome.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/masble2799/SNS_limit_chrome/issues"
+  },
+  "homepage": "https://github.com/marble2799/SNS_limit_chrome#readme",
+  "devDependencies": {
+    "copy-webpack-plugin": "^14.0.0",
+    "ts-loader": "^9.5.7",
+    "typescript": "^6.0.2",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2"
+  }
+}
