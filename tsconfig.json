@@ -1,6 +1,9 @@
 {
   "compilerOptions": {
     "target": "es6",
+    "types": [
+      "chrome",
+    ],
     "module": "commonjs",
     "strict": true,
     "esModuleInterop": true,
