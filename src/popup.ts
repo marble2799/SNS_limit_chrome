@@ -1,32 +1,51 @@
-// 時計と日付を表示する要素を取得
-const clockElement = document.getElementById('clock') as HTMLDivElement;
-const dateElement = document.getElementById('date') as HTMLDivElement;
+import { getTodayKey } from "./background";
+const DAILY_LIMIT_SEC: number = 3600;
+const TARGET_DOMAIN: string = "https://x.com";
 
-// 現在時刻を更新する関数
-function updateTime(): void {
-  const now = new Date();
 
-  // 時、分、秒を取得（2桁表示に整形）
-  const hours = now.getHours().toString().padStart(2, '0');
-  const minutes = now.getMinutes().toString().padStart(2, '0');
-  const seconds = now.getSeconds().toString().padStart(2, '0');
+async function updateDisplay(): Promise<void> {
+  const key = getTodayKey();
 
-  // 年、月、日を取得
-  const year = now.getFullYear();
-  const month = (now.getMonth() + 1).toString().padStart(2, '0'); // 月は0から始まるので+1
-  const day = now.getDate().toString().padStart(2, '0');
+  // Sync Storageからベースの残り時間を取得
+  const syncData = await chrome.storage.sync.get({ [key]: DAILY_LIMIT_SEC });
+  let remain = syncData[key] as number;
 
-  // 曜日を取得
-  const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-  const weekday = weekdays[now.getDay()];
+  // もし現在対象サイトを閲覧中なら、今この瞬間の経過時間も差し引く
+  const windows = await chrome.windows.getAll({ populate: true }); // populateの指定によってtabsなどのプロパティが設定される
+  const focusedWindow = windows.find(w => w.focused); // focuseされているwindowを配列から取得する
 
-  // 画面に表示
-  clockElement.textContent = `${hours}:${minutes}:${seconds}`;
-  dateElement.textContent = `${year}年${month}月${day}日(${weekday})`;
+  if (focusedWindow && focusedWindow.tabs) { // focuseされているwindowがあり、そのwindowの中でfocuseされているタブがある場合
+    const activeTab = focusedWindow.tabs.find(t => t.active);
+    if (activeTab && activeTab.url && activeTab.url.includes(TARGET_DOMAIN)) {
+      console.log("now watching!");
+      const sessionData = await chrome.storage.session.get("startTime");
+      if (typeof sessionData.startTime === "number") {
+        const elapsed = Math.floor((Date.now() - sessionData.startTime) / 1000);
+        remain = Math.max(0, remain - elapsed);
+      }
+    }
+  }
+
+  // mm:ss 形式にフォーマット
+  const m = Math.floor(remain / 60).toString().padStart(2, '0');
+  const s = (remain % 60).toString().padStart(2, '0');
+
+  // 画面の更新
+  const clockEl = document.getElementById('clock');
+  if (clockEl) clockEl.textContent = `${m}:${s}`;
+
+  const dateEl = document.getElementById('date');
+  if (dateEl) dateEl.textContent = key;
 }
 
-// 初回実行
-updateTime();
+// ポップアップを開いた瞬間に1回実行し、その後1秒ごとに更新
+updateDisplay();
+setInterval(updateDisplay, 1000);
 
-// 1秒ごとに時刻を更新
-setInterval(updateTime, 1000);
+// テスト用ボタンの動作（ストレージの中身をコンソールに出力）
+document.getElementById('test_btn')?.addEventListener('click', async () => {
+  const syncData = await chrome.storage.sync.get(null);
+  console.log('All Sync Data:', syncData);
+  const sessionData = await chrome.storage.session.get(null);
+  console.log('All Session Data:', sessionData);
+});
