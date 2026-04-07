@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Time Limit Reached</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f6f9;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(-10%);
+    }
+
+    /* 砂時計画像のスタイル */
+    .hourglass-image {
+      width: 120px;
+      /* サイズは必要に応じて調整してください */
+      height: auto;
+      /* アスペクト比を維持 */
+      margin-bottom: 20px;
+      /* 回転アニメーションは削除しました */
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    #extend-btn {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    #extend-btn:hover {
+      background-color: #45a049;
+    }
+
+    #extend-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <img src="icons/hourglass.png" alt="Hourglass" class="hourglass-image">
+
+    <h1>時間切れです</h1>
+    <p>本日の対象サイトの閲覧制限に達しました。</p>
+
+    <button id="extend-btn">15分だけ延長する</button>
+  </div>
+
+  <script src="block.js"></script>
+</body>
+
+</html>

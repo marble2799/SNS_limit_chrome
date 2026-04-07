@@ -7,6 +7,7 @@ module.exports = {
   entry: {
     background: './src/background.ts',
     popup: './src/popup.ts',
+    block: './src/block.ts',
   },
   output: {
     path: path.resolve(__dirname, 'dist'),
@@ -29,6 +30,7 @@ module.exports = {
       patterns: [
         { from: 'src/manifest.json', to: 'manifest.json' },
         { from: 'src/popup.html', to: 'popup.html' },
+        { from: 'src/block.html', to: 'block.html' },
         { from: 'src/icons', to: 'icons' }
       ],
     }),
